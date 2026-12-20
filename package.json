@@ -1,0 +1,17 @@
+{
+  "name": "receipt-inbox-bot",
+  "version": "0.1.0",
+  "description": "Telegram bot that collects receipt photos and passes them on for processing. Runs on Vercel.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "webhook": "node --env-file=.env.local scripts/set-webhook.js",
+    "pull": "node --env-file=.env.local scripts/pull.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}

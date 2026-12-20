@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Inbox Bot</title>
+<meta name="description" content="Send a receipt to Telegram and it goes straight to your bookkeeping.">
+<style>
+  :root { color-scheme: light dark; --bg: #f3f5f1; --ink: #1c2620; --soft: #5b675f; --go: #17663f; --on-go: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141a16; --ink: #e8eee9; --soft: #a3b0a7; --go: #7fd6a6; --on-go: #10251a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         background: var(--bg); color: var(--ink); font: 18px/1.55 system-ui, sans-serif; }
+  main { max-width: 34rem; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+  p { margin: 0 0 1.75rem; color: var(--soft); }
+  nav { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
+  .go { background: var(--go); color: var(--on-go); padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-ru="Сфотографировал чек — и он уже в учёте">Snap a receipt, and it is in your books</h1>
+  <p data-ru="Отправьте боту фото чека или PDF. Он сохранит файл в закрытое хранилище и передаст его дальше на обработку.">Send the bot a photo of a receipt or a PDF. It saves the file to private storage and passes it on for processing.</p>
+  <nav>
+    <a class="go" href="/api/bot" data-ru="Открыть бота">Open the bot</a>
+    <a href="https://github.com/visualGravitySense/receipt-inbox-bot" data-ru="Код на GitHub">Code on GitHub</a>
+  </nav>
+</main>
+<script>
+  if (navigator.language.startsWith('ru')) {
+    document.documentElement.lang = 'ru';
+    for (const el of document.querySelectorAll('[data-ru]')) el.textContent = el.dataset.ru;
+  }
+</script>
+</body>
+</html>
